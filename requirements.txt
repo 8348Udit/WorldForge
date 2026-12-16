@@ -1,0 +1,6 @@
+gymnasium==1.4.0
+minigrid==3.3.0
+numpy
+matplotlib
+pillow
+tqdm
