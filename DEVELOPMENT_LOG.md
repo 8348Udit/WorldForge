@@ -28,3 +28,27 @@ Status: Development implementation completed; GitHub commit pending.
 
 ## Upcoming work
 Day 2: Study MiniGrid observations, agent orientation, movement, and action effects.
+
+## Day 2 - 17 December 2026
+Status: Experiments and standalone script completed; GitHub upload pending.
+
+### Work completed
+- Inspected MiniGrid encoded observations and rendered RGB frames.
+- Examined agent position and orientation.
+- Compared left, right, and forward actions from the same initial seed.
+- Generated three action-conditioned visual transitions.
+- Saved transition metadata containing action IDs, positions, directions, and episode status.
+- Verified all six RGB frame files and metadata.
+- Prepared a reusable action-comparison script.
+
+### Pilot experiment findings
+- Left changed orientation from direction 0 to 3 without changing position.
+- Right changed orientation from direction 0 to 1 without changing position.
+- Forward changed position from [1, 1] to [2, 1] while preserving direction 0.
+- All three pilot transitions returned reward 0.0.
+
+### Research relevance
+The pilot demonstrates that actions can produce distinct visual state changes, including orientation changes without translation. This motivates action-conditioned future-frame prediction.
+
+### Upcoming work
+Day 3: Build a custom MiniGrid environment.
