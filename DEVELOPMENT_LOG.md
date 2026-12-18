@@ -52,3 +52,33 @@ The pilot demonstrates that actions can produce distinct visual state changes, i
 
 ### Upcoming work
 Day 3: Build a custom MiniGrid environment.
+
+
+## Day 3 - 18 December 2026
+Status: Custom environment implemented and all validation tests passed.
+
+### Work completed
+- Implemented a custom WorldForge environment using MiniGridEnv.
+- Created an 8x8 grid with boundary walls, internal obstacles and a goal.
+- Implemented three distinct controlled environment layouts.
+- Verified reproducible resets using fixed random seeds.
+- Visualized and inspected all three layouts.
+- Tested left, right and forward actions.
+- Verified obstacle collision and goal interaction.
+- Created an automated environment validation script.
+
+### Validation results
+- All three layouts generated successfully.
+- All layouts produced reproducible RGB frames.
+- Rendered frame dimensions: 256x256x3.
+- Encoded observation dimensions: 7x7x3.
+- All three tested actions produced visual state changes.
+- Wall collision prevented movement through an obstacle.
+- Goal interaction returned a positive reward and terminated the episode.
+- All automated validation tests passed.
+
+### Research relevance
+The custom environment provides controlled visual states and different obstacle arrangements. It establishes a foundation for collecting action-conditioned transitions and evaluating generalization across layouts.
+
+### Upcoming work
+Day 4: Generate and capture environment observations.
