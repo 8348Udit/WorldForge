@@ -21,7 +21,8 @@ class WorldForgeEnv(MiniGridEnv):
             width=8,
             height=8,
             max_steps=100,
-            render_mode=render_mode
+            render_mode=render_mode,
+            highlight=False
         )
 
     def _gen_grid(self, width, height):

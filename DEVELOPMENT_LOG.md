@@ -82,3 +82,44 @@ The custom environment provides controlled visual states and different obstacle 
 
 ### Upcoming work
 Day 4: Generate and capture environment observations.
+
+
+## Day 4 – Visual Observation Generation (19 December 2026)
+
+### Objectives
+- Generate visual observations from the custom WorldForge environment.
+- Capture sequential states across multiple obstacle layouts.
+- Build a reusable observation capture pipeline.
+
+### Work Completed
+- Generated initial RGB observations for three custom layouts.
+- Captured six sequential states per layout using five actions.
+- Generated 18 RGB observations in total.
+- Recorded agent position, direction, layout ID and image dimensions.
+- Disabled visibility highlighting for consistent rendering.
+- Created `environment/observation_capture.py` for reusable generation.
+- Verified all generated images and metadata.
+
+### Environment Configuration
+- Image resolution: 256 x 256
+- Image format: RGB
+- Layouts: 3
+- States per layout: 6
+- Visibility highlighting: Disabled
+- See-through walls: Disabled
+
+### Validation Results
+- Layout 0: 6 observations verified.
+- Layout 1: 6 observations verified.
+- Layout 2: 6 observations verified.
+- Total: 18 observations successfully validated.
+- All environment tests passed.
+
+### Research Note
+The rendered observations include MiniGrid visibility and occlusion effects.
+These are part of the visual observation representation and should not be
+mistaken for physical obstacles.
+
+### Next Development Goal
+Capture action-conditioned transitions and begin preparing the dataset
+pipeline.
