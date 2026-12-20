@@ -123,3 +123,39 @@ mistaken for physical obstacles.
 ### Next Development Goal
 Capture action-conditioned transitions and begin preparing the dataset
 pipeline.
+
+
+## Day 5 – Action-Conditioned Transition Dataset (20 December 2026)
+
+### Objectives
+- Generate action-conditioned visual transitions across three custom layouts.
+- Capture current and next RGB observations for each action.
+- Record action and environment state metadata.
+- Validate obstacle collision behavior.
+
+### Implementation
+- Created `environment/transition_generator.py`.
+- Generated transitions using left, right, and forward actions.
+- Used layout-specific action sequences to test different obstacle interactions.
+- Saved current and next RGB frames at 256x256 resolution.
+- Recorded positions, directions, action IDs, rewards, and termination flags.
+
+### Results
+- Layout 0: 6 transitions.
+- Layout 1: 4 transitions.
+- Layout 2: 6 transitions.
+- Total transitions: 16.
+- Total RGB images: 32.
+- Verified blocked forward actions: 3.
+
+### Validation
+- All 16 metadata records validated.
+- All 32 RGB images validated.
+- All images verified as 256x256 RGB.
+- No stale images detected.
+- Final dataset integrity check passed.
+
+### Outcome
+A reusable action-conditioned transition generation pipeline is implemented.
+The generated dataset is an initial pilot dataset for subsequent preprocessing
+and model development, not the final training dataset.
