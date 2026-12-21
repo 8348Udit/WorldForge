@@ -242,3 +242,5 @@ checkpoints/*
 .env.*
 *.tmp
 .DS_Store
+
+*.py[cod]

@@ -159,3 +159,45 @@ pipeline.
 A reusable action-conditioned transition generation pipeline is implemented.
 The generated dataset is an initial pilot dataset for subsequent preprocessing
 and model development, not the final training dataset.
+
+
+## Day 6 – PyTorch Dataset Pipeline (21 December 2026)
+
+### Objectives
+- Build a reusable PyTorch Dataset for action-conditioned transitions.
+- Load current and next RGB observations.
+- Normalize image tensors and encode action IDs.
+- Separate training and validation layouts.
+- Create and validate PyTorch DataLoaders.
+
+### Implementation
+- Created data/transition_dataset.py.
+- Created data/dataloader.py.
+- Created data/test_pipeline.py.
+- Created data/__init__.py.
+- Converted RGB images into float32 tensors with channels-first format.
+- Normalized pixel values to the range [0, 1].
+- Represented actions as integer tensors.
+- Used layouts 0 and 1 for training and layout 2 for validation.
+- Configured batch size 4.
+
+### Results
+- Training samples: 10.
+- Validation samples: 6.
+- Training batches: 3.
+- Validation batches: 2.
+- Image tensor shape: [3, 256, 256].
+- Batch image tensor shape: [4, 3, 256, 256].
+
+### Validation
+- All 16 samples loaded successfully.
+- All 5 batches validated.
+- Tensor shapes and data types verified.
+- Pixel ranges and finite values verified.
+- Action IDs verified.
+- Reusable pipeline test passed.
+
+### Outcome
+A reusable PyTorch data pipeline is ready for initial model development.
+The current dataset is a small pilot and must be expanded before meaningful
+model training and generalization evaluation.
