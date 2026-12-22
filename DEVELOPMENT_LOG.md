@@ -201,3 +201,49 @@ and model development, not the final training dataset.
 A reusable PyTorch data pipeline is ready for initial model development.
 The current dataset is a small pilot and must be expanded before meaningful
 model training and generalization evaluation.
+
+
+## Day 7 – Image Preprocessing Pipeline (22 December 2026)
+
+### Objectives
+- Implement configurable image resizing.
+- Convert RGB observations into normalized PyTorch tensors.
+- Apply consistent preprocessing to current and next frames.
+- Integrate preprocessing into the DataLoader.
+- Validate multiple image resolutions.
+
+### Implementation
+- Updated data/transition_dataset.py.
+- Updated data/dataloader.py.
+- Updated data/test_pipeline.py.
+- Added configurable image_size parameter.
+- Resized images using bilinear interpolation.
+- Converted images into channels-first float32 tensors.
+- Normalized pixel values to the range [0, 1].
+- Set the default image resolution to 128x128.
+- Preserved support for the original 256x256 resolution.
+- Applied identical preprocessing to current and next frames.
+
+### Results
+- Training samples: 10.
+- Validation samples: 6.
+- Training batches: 3.
+- Validation batches: 2.
+- Default image tensor shape: [3, 128, 128].
+- Default batch image shape: [4, 3, 128, 128].
+- Original 256x256 resolution remains supported.
+
+### Validation
+- Tested 128x128 preprocessing successfully.
+- Tested 256x256 preprocessing successfully.
+- Verified RGB channels and tensor dimensions.
+- Verified float32 data types.
+- Verified normalized pixel values between 0 and 1.
+- Verified action IDs and batch dimensions.
+- All WorldForge preprocessing tests passed.
+
+### Outcome
+A configurable image preprocessing pipeline is integrated
+with the PyTorch transition dataset and DataLoader.
+The 128x128 resolution is selected as the default for
+the upcoming lightweight CNN baseline.

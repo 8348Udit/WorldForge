@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 
@@ -9,8 +10,12 @@ from torch.utils.data import Dataset
 
 class WorldForgeTransitionDataset(Dataset):
 
-    def __init__(self, dataset_dir, layout_ids=None):
+    def __init__(self, dataset_dir, layout_ids=None, image_size=128):
         self.dataset_dir = Path(dataset_dir)
+        self.image_size = image_size
+
+        if not isinstance(image_size, int) or image_size <= 0:
+            raise ValueError("image_size must be a positive integer.")
 
         metadata_path = self.dataset_dir / "metadata.json"
 
@@ -38,6 +43,10 @@ class WorldForgeTransitionDataset(Dataset):
     def load_image(self, path):
         with Image.open(path) as image:
             image = image.convert("RGB")
+            image = image.resize(
+                (self.image_size, self.image_size),
+                resample=Image.Resampling.BILINEAR
+            )
             array = np.array(image, dtype=np.float32, copy=True) / 255.0
 
         return torch.from_numpy(array).permute(2, 0, 1).contiguous()

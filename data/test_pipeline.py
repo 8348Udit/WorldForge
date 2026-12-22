@@ -1,14 +1,15 @@
+
 import torch
 from data.dataloader import create_dataloaders
 
 
-def validate_loader(loader, expected_samples, name):
+def validate_loader(loader, expected_samples, image_size, name):
     total_samples = 0
 
     for current, action, next_frame in loader:
         assert current.shape == next_frame.shape
         assert current.ndim == 4
-        assert current.shape[1:] == (3, 256, 256)
+        assert current.shape[1:] == (3, image_size, image_size)
         assert action.shape == (current.shape[0],)
 
         assert current.dtype == torch.float32
@@ -18,8 +19,10 @@ def validate_loader(loader, expected_samples, name):
         assert torch.isfinite(current).all()
         assert torch.isfinite(next_frame).all()
 
-        assert 0 <= current.min() <= current.max() <= 1
-        assert 0 <= next_frame.min() <= next_frame.max() <= 1
+        assert current.min() >= 0
+        assert current.max() <= 1
+        assert next_frame.min() >= 0
+        assert next_frame.max() <= 1
 
         assert torch.all((action >= 0) & (action <= 2))
 
@@ -32,17 +35,28 @@ def validate_loader(loader, expected_samples, name):
 
 
 def main():
-    train_loader, validation_loader = create_dataloaders(
-        batch_size=4
-    )
+    for image_size in [128, 256]:
+        print(f"\nTesting image size: {image_size}x{image_size}")
 
-    assert len(train_loader) == 3
-    assert len(validation_loader) == 2
+        train_loader, validation_loader = create_dataloaders(
+            batch_size=4,
+            image_size=image_size
+        )
 
-    validate_loader(train_loader, 10, "Training")
-    validate_loader(validation_loader, 6, "Validation")
+        assert len(train_loader.dataset) == 10
+        assert len(validation_loader.dataset) == 6
+        assert len(train_loader) == 3
+        assert len(validation_loader) == 2
 
-    print("ALL WORLDFORGE PIPELINE TESTS PASSED.")
+        validate_loader(
+            train_loader, 10, image_size, "Training"
+        )
+
+        validate_loader(
+            validation_loader, 6, image_size, "Validation"
+        )
+
+    print("\nALL WORLDFORGE PREPROCESSING TESTS PASSED.")
 
 
 if __name__ == "__main__":
