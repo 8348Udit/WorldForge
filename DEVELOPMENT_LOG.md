@@ -247,3 +247,46 @@ A configurable image preprocessing pipeline is integrated
 with the PyTorch transition dataset and DataLoader.
 The 128x128 resolution is selected as the default for
 the upcoming lightweight CNN baseline.
+
+
+## Day 8 – Action-Conditioned CNN Baseline (23 December 2026)
+
+### Objectives
+- Design a lightweight CNN-based world model.
+- Encode current visual observations.
+- Incorporate action information into the model.
+- Generate a predicted next observation.
+- Validate the architecture and gradient flow.
+
+### Implementation
+- Created models/cnn_world_model.py.
+- Implemented a CNN encoder using convolutional layers.
+- Added an action embedding layer for the three supported actions.
+- Combined visual features with action embeddings.
+- Implemented a CNN decoder using transposed convolutions.
+- Used sigmoid activation to constrain predicted pixel values.
+- Created models/test_cnn_world_model.py.
+
+### Results
+- Input resolution: 128x128 RGB.
+- Supported actions: 3.
+- Action embedding dimension: 8.
+- Total parameters: 1,397,787.
+- Trainable parameters: 1,397,787.
+- Execution device: NVIDIA Tesla T4 (CUDA).
+- Output shape: [4, 3, 128, 128].
+
+### Validation
+- Verified forward pass with batch size 1.
+- Verified forward pass with batch size 4.
+- Verified predicted frame dimensions.
+- Verified finite output values within [0, 1].
+- Verified backpropagation and gradient flow.
+- All CNN model tests passed.
+
+### Outcome
+The initial action-conditioned CNN baseline architecture
+is implemented and validated. It can process a current
+RGB observation and an action to generate a predicted
+next-frame tensor. Model training and prediction-quality
+evaluation are planned for the next development day.
