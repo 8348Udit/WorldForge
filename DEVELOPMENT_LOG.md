@@ -290,3 +290,47 @@ is implemented and validated. It can process a current
 RGB observation and an action to generate a predicted
 next-frame tensor. Model training and prediction-quality
 evaluation are planned for the next development day.
+
+
+## Day 9 – Initial CNN World Model Training (24 December 2026)
+
+### Objectives
+- Train the action-conditioned CNN baseline.
+- Monitor training and validation loss.
+- Save the best model checkpoint.
+- Visualize the learning curve.
+
+### Implementation
+- Created training/train_cnn.py.
+- Used the existing PyTorch DataLoader.
+- Trained the CNN using Mean Squared Error loss.
+- Used the Adam optimizer.
+- Set learning rate to 0.001.
+- Trained for 30 epochs with batch size 4.
+- Saved the best validation checkpoint.
+- Generated a training loss curve.
+
+### Results
+- Training samples: 10.
+- Validation samples: 6.
+- Training epochs: 30.
+- Initial training loss: 0.155179.
+- Final training loss: 0.002087.
+- Initial validation loss: 0.116456.
+- Final validation loss: 0.002158.
+- Best checkpoint epoch: 30.
+- Execution device: NVIDIA Tesla T4.
+
+### Validation
+- All 30 training epochs completed.
+- Training and validation losses decreased.
+- Checkpoint successfully saved and verified.
+- Training history contains 30 records.
+- Loss curve generated successfully.
+
+### Outcome
+The initial CNN baseline has been trained on the
+pilot transition dataset. The training results show
+a consistent reduction in reconstruction loss.
+Further dataset expansion and evaluation are needed
+before drawing conclusions about generalization.

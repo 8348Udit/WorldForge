@@ -244,3 +244,7 @@ checkpoints/*
 .DS_Store
 
 *.py[cod]
+
+# Generated training results
+results/*
+!results/.gitkeep
