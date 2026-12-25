@@ -389,3 +389,46 @@ Quantitative metrics and visual comparisons have been
 generated. The results establish a baseline for the next
 development phase, which will focus on temporal prediction,
 dataset expansion and improved visual consistency.
+
+
+## Day 11 – CNN Prediction Error Analysis (26 December 2026)
+
+### Objectives
+- Analyze prediction errors on the held-out validation dataset.
+- Generate pixel-level error heatmaps.
+- Measure prediction quality using MSE, MAE, PSNR and SSIM.
+- Visually compare predicted frames with actual observations.
+
+### Implementation
+- Restored the project in a fresh CPU-based Colab runtime.
+- Regenerated the 16-transition pilot dataset.
+- Restored the CNN checkpoint by retraining for 30 epochs.
+- Created training/analyze_prediction_errors.py.
+- Generated six prediction comparison images with error heatmaps.
+- Exported per-sample metrics to CSV.
+
+### Results
+- Validation samples: 6.
+- Mean MSE: 0.00215501.
+- Mean MAE: 0.02886224.
+- Mean PSNR: 26.6664 dB.
+- Mean SSIM: 0.674718.
+
+### Visual Observations
+- The model retains the broad grid structure.
+- Obstacle and goal positions are approximately reconstructed.
+- Predicted frames show visible blur.
+- Agent movement and orientation are not predicted precisely.
+- Error heatmaps reveal differences around grid boundaries and scene objects.
+
+### Limitations
+- Validation contains only six samples from one held-out layout.
+- The pilot dataset contains only 16 transitions.
+- The model does not yet preserve fine visual details accurately.
+- These results do not establish robust generalization.
+
+### Outcome
+A prediction error analysis pipeline was implemented and tested.
+Quantitative metrics and six visual error comparisons were generated.
+The findings establish specific improvement targets for the next
+development phase.
