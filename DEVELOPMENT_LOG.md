@@ -334,3 +334,58 @@ pilot transition dataset. The training results show
 a consistent reduction in reconstruction loss.
 Further dataset expansion and evaluation are needed
 before drawing conclusions about generalization.
+
+
+## Day 10 – CNN Evaluation and Mid-Review Preparation (25 December 2026)
+
+### Objectives
+- Evaluate the trained action-conditioned CNN.
+- Measure image reconstruction quality.
+- Inspect predicted frames against actual observations.
+- Analyze performance across different actions.
+
+### Implementation
+- Restored the project after the Colab runtime reset.
+- Regenerated the 16-transition pilot dataset.
+- Retrained the CNN using the Day 9 configuration.
+- Created training/evaluate_cnn.py.
+- Calculated MSE, PSNR and SSIM.
+- Generated actual-versus-predicted frame comparisons.
+- Analyzed validation results by action category.
+
+### Training Results
+- Training samples: 10.
+- Validation samples: 6.
+- Epochs: 30.
+- Final training MSE: 0.002083.
+- Best validation MSE: 0.00215563.
+- Best checkpoint epoch: 30.
+
+### Validation Results
+- Mean MSE: 0.00215563.
+- Mean PSNR: 26.6652 dB.
+- Mean SSIM: 0.67447.
+
+### Action-wise Results
+- LEFT: 1 sample, MSE 0.002098, PSNR 26.7809 dB, SSIM 0.6751.
+- RIGHT: 1 sample, MSE 0.002173, PSNR 26.6295 dB, SSIM 0.6724.
+- FORWARD: 4 samples, MSE 0.002166, PSNR 26.6451 dB, SSIM 0.6748.
+
+### Observations
+- The model reconstructs the broad scene layout.
+- Predicted frames show visible blur and structural differences.
+- Precise action-driven object movement requires improvement.
+- The validation dataset is small and action distribution is uneven.
+
+### Limitations
+- Only 16 transitions are available in the pilot dataset.
+- Validation contains only 6 transitions from one held-out layout.
+- Action-wise comparisons have very few samples.
+- Results do not establish generalization to diverse unseen environments.
+
+### Outcome
+The initial CNN baseline has been trained and evaluated.
+Quantitative metrics and visual comparisons have been
+generated. The results establish a baseline for the next
+development phase, which will focus on temporal prediction,
+dataset expansion and improved visual consistency.
